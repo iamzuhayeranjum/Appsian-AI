@@ -1,179 +1,127 @@
 import React, { useState } from 'react';
-import { content, PricingPlan } from '../content';
 import { Check } from 'lucide-react';
-import { Card, GlassCard, Button, Chip, SectionHeader, Reveal, EyebrowPill } from './design-system';
 
 interface PricingSectionProps {
   onPlanSelect: (planName: string) => void;
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onPlanSelect }) => {
-  const { pricing } = content;
-  const [isPilot, setIsPilot] = useState(false);
+  const [selectedOption, setSelectedOption] = useState<'pilot' | 'custom'>('pilot');
+  const isPilot = selectedOption === 'pilot';
+
+  const handleContinue = () => {
+    onPlanSelect(isPilot ? 'Founding Pilot' : 'Multi-van / after-hours · Custom GBP');
+  };
 
   return (
-    <section id="pricing" className="w-full pb-[120px] bg-[#F5F6F7] flex justify-center px-4 sm:px-6">
-      <div className="w-full max-w-[1200px]">
-        {/* Section Header */}
-        <SectionHeader
-          eyebrow={<EyebrowPill>Transparent Pricing</EyebrowPill>}
-          headline={[
-            { text: 'Plans To Suit', weight: 'light' },
-            { text: 'The Way You Work', weight: 'strong' },
-          ]}
-        />
+    <section id="pricing" className="w-full bg-[#F8FAFC] py-20 sm:py-24 px-4 sm:px-6">
+      <div className="w-full max-w-[1100px] mx-auto">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-8 lg:gap-10">
+          <div className="min-w-0">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                <div>
+                  <p className="text-[11px] font-semibold text-[#0F172A]">Appsian · SMS summary</p>
+                  <p className="mt-0.5 text-[10px] text-[#64748B]">Example call notification</p>
+                </div>
+                <span className="text-[10px] text-[#64748B] tabular-nums">9:41</span>
+              </div>
 
-        {/* 8px Radius Segmented Toggle (No large pill) */}
-        <div className="flex justify-center mb-12">
-          <div className="h-[38px] p-1 bg-[#EEF0F2] rounded-[8px] border border-[rgba(11,11,15,0.06)] flex items-center">
-            <button
-              type="button"
-              onClick={() => setIsPilot(false)}
-              className={`h-full px-4 rounded-[6px] text-xs font-[500] transition-all duration-200 cursor-pointer ${
-                !isPilot
-                  ? 'bg-white text-[#0B0B0F] shadow-xs'
-                  : 'text-[#5B5F68] hover:text-[#0B0B0F]'
-              }`}
-            >
-              {pricing.toggleMonthly}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsPilot(true)}
-              className={`h-full px-4 rounded-[6px] text-xs font-[500] transition-all duration-200 cursor-pointer ${
-                isPilot
-                  ? 'bg-white text-[#0B0B0F] shadow-xs'
-                  : 'text-[#5B5F68] hover:text-[#0B0B0F]'
-              }`}
-            >
-              {pricing.togglePilot}
-            </button>
+              <div className="pt-5">
+                <p className="text-[13px] font-semibold text-[#0F172A]">New call enquiry</p>
+                <p className="mt-1 text-[12px] leading-5 text-[#475569]">
+                  A caller has been captured by the backup receptionist.
+                </p>
+              </div>
+
+              <dl className="mt-5 divide-y divide-[#E2E8F0]">
+                <div className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-xs text-[#64748B]">Caller</dt>
+                  <dd className="text-xs font-medium text-[#0F172A] text-right">Jamie Morgan</dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-xs text-[#64748B]">Postcode</dt>
+                  <dd className="text-xs font-medium text-[#0F172A] text-right tabular-nums">M1 4AB</dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-xs text-[#64748B]">Issue</dt>
+                  <dd className="text-xs font-medium text-[#0F172A] text-right">Roof repair enquiry</dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-xs text-[#64748B]">Callback status</dt>
+                  <dd className="text-xs font-medium text-[#0F172A] text-right">Awaiting team callback</dd>
+                </div>
+              </dl>
+            </div>
+            <p className="mt-3 text-[11px] text-[#64748B]">Sample SMS dispatch after rollover.</p>
           </div>
-        </div>
 
-        {/* Three 20px-Radius Cards (385px wide, 491px tall, 15px gap) */}
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-[15px]">
-          {pricing.plans.map((plan: PricingPlan, index: number) => {
-            const isMiddle = plan.highlightCurtain;
+          <div className="min-w-0 flex flex-col">
+            <div className="text-[10px] font-semibold tracking-[0.12em] text-[#64748B]">
+              FOUNDING PILOT · UK TRADE
+            </div>
+            <h2 className="mt-3 text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.03em] font-semibold text-[#0F172A]">
+              Backup Receptionist Pilot
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-[#475569]">
+              Your team answers first; AI catches overflow and after-hours calls.
+            </p>
 
-            if (isMiddle) {
-              return (
-                <Reveal key={plan.id} delay={0.05}>
-                  <div className="w-full max-w-[385px] lg:w-[385px] h-[491px] rounded-[20px] bg-[#060608] border border-[rgba(255,255,255,0.12)] p-[40px] flex flex-col justify-start relative shadow-2 shrink-0 text-[#F4F5F7]">
-                    {/* Top: Plan Name & Most Popular Chip */}
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-[20px] font-display font-[500] text-white tracking-tight">
-                        {plan.name}
-                      </h3>
-                      <Chip active theme="dark">Most popular</Chip>
-                    </div>
+            <ul className="mt-6 space-y-3 text-[13px] leading-5 text-[#0F172A]">
+              {[
+                'Priority ring-no-answer & after-hours rollover',
+                'Captures name, phone, UK postcode & job urgency',
+                'Instant SMS/email summary + Missed-Call Text-Back',
+              ].map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" strokeWidth={2} />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
 
-                    {/* Description: 16px, 2 lines */}
-                    <p className="text-[15px] leading-[22px] text-[#9A9EA8] h-[44px] line-clamp-2 mt-2">
-                      {plan.description}
-                    </p>
+            <fieldset className="mt-7 space-y-2.5">
+              <legend className="sr-only">Choose your pilot option</legend>
+              <label className={`flex items-center gap-3 rounded-xl border px-4 py-3.5 cursor-pointer transition-colors ${isPilot ? 'border-[#2563EB] bg-[#EFF6FF]' : 'border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]'}`}>
+                <input
+                  type="radio"
+                  name="founding-pilot-option"
+                  value="pilot"
+                  checked={isPilot}
+                  onChange={() => setSelectedOption('pilot')}
+                  className="h-4 w-4 shrink-0 accent-[#2563EB]"
+                />
+                <span className="flex-1 text-sm font-medium text-[#0F172A]">Founding Pilot</span>
+                <span className="text-sm font-semibold text-[#0F172A] tabular-nums">£0 setup</span>
+              </label>
 
-                    {/* Price: 40px */}
-                    <div className="h-[48px] flex items-baseline gap-1 mt-3">
-                      {!isPilot ? (
-                        <>
-                          <span className="text-[40px] font-display font-[400] text-white tracking-tight tabular-nums leading-none">
-                            ${plan.monthlyPrice}
-                          </span>
-                          <span className="text-xs text-[#9A9EA8]">/ month</span>
-                        </>
-                      ) : (
-                        <>
-                          <span className="text-[40px] font-display font-[400] text-[#6EEDC2] tracking-tight leading-none">
-                            $0
-                          </span>
-                          <span className="text-xs text-[#9A9EA8]">/ 30-day pilot</span>
-                        </>
-                      )}
-                    </div>
+              <label className={`flex items-center gap-3 rounded-xl border px-4 py-3.5 cursor-pointer transition-colors ${!isPilot ? 'border-[#2563EB] bg-[#EFF6FF]' : 'border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]'}`}>
+                <input
+                  type="radio"
+                  name="founding-pilot-option"
+                  value="custom"
+                  checked={!isPilot}
+                  onChange={() => setSelectedOption('custom')}
+                  className="h-4 w-4 shrink-0 accent-[#2563EB]"
+                />
+                <span className="flex-1 text-sm font-medium text-[#0F172A]">Multi-van / after-hours</span>
+                <span className="text-sm font-semibold text-[#0F172A]">Custom GBP</span>
+              </label>
+            </fieldset>
 
-                    {/* Primary Button directly below price */}
-                    <div className="mt-[16px]">
-                      <Button
-                        variant="primary"
-                        onClick={() => onPlanSelect(plan.name)}
-                        className="w-full"
-                      >
-                        {plan.ctaLabel}
-                      </Button>
-                    </div>
-
-                    {/* Feature list: starts 34px below the button */}
-                    <ul className="mt-[34px] space-y-2 text-xs text-white/85">
-                      {plan.features.slice(0, 4).map((feat) => (
-                        <li key={feat} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#6EEDC2] shrink-0" />
-                          <span className="truncate">{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-              );
-            }
-
-            // Left / Right cards (Starter, Scale) with Card component
-            return (
-              <Reveal key={plan.id} delay={index === 0 ? 0.15 : 0.25}>
-                <Card className="w-full max-w-[385px] lg:w-[385px] h-[491px] p-[40px] flex flex-col justify-start shrink-0">
-                  {/* Top: Plan Name */}
-                  <h3 className="text-[20px] font-display font-[500] text-[#0B0B0F] tracking-tight">
-                    {plan.name}
-                  </h3>
-
-                  {/* Description: 16px, 2 lines */}
-                  <p className="text-[15px] leading-[22px] text-[#5B5F68] h-[44px] line-clamp-2 mt-2">
-                    {plan.description}
-                  </p>
-
-                  {/* Price: 40px */}
-                  <div className="h-[48px] flex items-baseline gap-1 mt-3">
-                    {!isPilot ? (
-                      <>
-                        <span className="text-[40px] font-display font-[400] text-[#0B0B0F] tracking-tight tabular-nums leading-none">
-                          ${plan.monthlyPrice}
-                        </span>
-                        <span className="text-xs text-[#5B5F68]">/ month</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="text-[40px] font-display font-[400] text-[#0B0B0F] tracking-tight leading-none">
-                          $0
-                        </span>
-                        <span className="text-xs text-[#5B5F68]">/ 30-day pilot</span>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Button directly below price */}
-                  <div className="mt-[16px]">
-                    <Button
-                      variant="glass"
-                      onClick={() => onPlanSelect(plan.name)}
-                      className="w-full"
-                    >
-                      {plan.ctaLabel}
-                    </Button>
-                  </div>
-
-                  {/* Feature list: starts 34px below the button */}
-                  <ul className="mt-[34px] space-y-2 text-xs text-[#0B0B0F]/85">
-                    {plan.features.slice(0, 4).map((feat) => (
-                      <li key={feat} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span className="truncate">{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </Reveal>
-            );
-          })}
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={handleContinue}
+                className="w-full min-h-12 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+              >
+                {isPilot ? 'Start £0-Setup Pilot' : 'Discuss Custom GBP Plan'}
+              </button>
+              <p className="mt-3 text-[11px] leading-5 text-[#64748B]">
+                £0 Appsian fee in month 1; third-party carrier/AI usage applies.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
