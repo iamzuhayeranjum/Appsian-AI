@@ -62,9 +62,9 @@ export const MissedCallCalculator: React.FC = () => {
 
   // Stacked notifications cycler for cell 4
   const notificationSamples = [
-    { title: 'Missed call · Roof repair enquiry · ~£750', sub: 'Caller waited 4 rings · No voicemail left' },
-    { title: 'Missed call · Emergency pipe leak · ~£1,200', sub: 'After-hours dispatch enquiry' },
-    { title: 'Missed call · Full HVAC inspection · ~£650', sub: 'Commercial unit quote enquiry' },
+    { title: 'Missed call · Roof repair enquiry · ~$750', sub: 'Caller waited 4 rings · No voicemail left' },
+    { title: 'Missed call · Emergency pipe leak · ~$1,200', sub: 'After-hours dispatch enquiry' },
+    { title: 'Missed call · Full HVAC inspection · ~$650', sub: 'Commercial unit quote enquiry' },
   ];
   const [notifIndex, setNotifIndex] = useState(0);
 
@@ -101,7 +101,7 @@ export const MissedCallCalculator: React.FC = () => {
 
   // Helper for formatting currency
   const formatMoney = (val: number) => {
-    return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 }).format(val);
+    return '$' + val.toLocaleString('en-US');
   };
 
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -112,7 +112,7 @@ export const MissedCallCalculator: React.FC = () => {
   const pct3 = Math.max(0, Math.min(100, ((closeRate - 5) / 75) * 100));
 
   return (
-    <section id="calculator" className="w-full bg-white pt-[72px] pb-[88px] relative overflow-hidden">
+    <section className="w-full bg-[#F5F6F8] pt-[72px] pb-[96px] relative overflow-hidden">
       {/* Custom styles for range slider thumbs and floating bubble */}
       <style>{`
         .custom-range-slider::-webkit-slider-thumb {
@@ -141,6 +141,17 @@ export const MissedCallCalculator: React.FC = () => {
         }
       `}</style>
 
+      {/* 1px dot grid (14px spacing, 5% opacity, radially masked toward edges) */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.05]"
+        style={{
+          backgroundImage: 'radial-gradient(#101014 1px, transparent 1px)',
+          backgroundSize: '14px 14px',
+          maskImage: 'radial-gradient(ellipse 65% 55% at 50% 50%, black 40%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 65% 55% at 50% 50%, black 40%, transparent 100%)',
+        }}
+      />
+
       <div className="max-w-[1196px] mx-auto px-4 relative z-10">
         {/* Header (centered) */}
         <motion.div
@@ -150,18 +161,31 @@ export const MissedCallCalculator: React.FC = () => {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-center text-center"
         >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">Missed-call estimate</p>
+          {/* Eyebrow Pill: "THE COST OF SILENCE" */}
+          <div
+            className="h-[32px] px-3.5 rounded-[10px] bg-white flex items-center gap-2 select-none"
+            style={{
+              boxShadow: '0 1px 2px rgba(10,10,20,.05), 0 6px 16px rgba(10,10,20,.05)',
+            }}
+          >
+            <div className="w-4 h-4 rounded-full bg-[#2D283C] flex items-center justify-center text-white shrink-0">
+              <Phone className="w-2.5 h-2.5 fill-white stroke-none" />
+            </div>
+            <span className="text-[11px] font-sans font-medium uppercase tracking-[0.05em] text-[#2D283C]">
+              The Cost Of Silence
+            </span>
+          </div>
 
           {/* Headline: mixed weight (44px/1.15, letter-spacing -0.03em) */}
           <h2 className="mt-[28px] mb-[46px] text-3xl sm:text-4xl md:text-[44px] font-display leading-[1.15] tracking-[-0.03em] max-w-3xl text-balance">
-            <span className="font-light text-[#0F172A]/70">How much are missed calls</span>{' '}
-            <span className="inline-flex items-center justify-center align-middle mx-1.5 text-[#0F172A]">
+            <span className="font-light text-[#2D283C]/70">How much are missed calls</span>{' '}
+            <span className="inline-flex items-center justify-center align-middle mx-1.5 text-[#2D283C]">
               {/* 4-point sparkle icon */}
               <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
               </svg>
             </span>{' '}
-            <span className="font-medium text-[#0F172A]">costing you every month?</span>
+            <span className="font-medium text-[#2D283C]">costing you every month?</span>
           </h2>
         </motion.div>
 
@@ -171,33 +195,33 @@ export const MissedCallCalculator: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden"
+          className="w-full p-[6px] rounded-[46px] transition-all"
           style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            backgroundColor: 'rgba(255, 255, 255, 0.6)',
+            border: '1px solid rgba(10, 10, 20, 0.05)',
           }}
         >
-          {/* Inner Panel: background #F8FAFC, radius 40px, overflow hidden */}
+          {/* Inner Panel: background #F9FAFB, radius 40px, overflow hidden */}
           <div
-            className="w-full bg-white rounded-2xl overflow-hidden"
+            className="w-full bg-[#F9FAFB] rounded-[40px] overflow-hidden"
             style={{
-              border: '1px solid #E2E8F0',
-              boxShadow: 'none',
+              border: '1px solid rgba(10, 10, 20, 0.06)',
+              boxShadow: '0 1px 2px rgba(10,10,20,.04), 0 24px 60px -20px rgba(10,10,20,.12)',
             }}
           >
             {/* Header row: 86px tall, 1px hairline divider below */}
-            <div className="min-h-[76px] px-6 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white">
+            <div className="h-[86px] px-6 sm:px-8 flex items-center justify-between border-b border-[rgba(10,10,20,0.07)] bg-white/40">
               <div className="flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-xl bg-[#EFF6FF] flex items-center justify-center text-[#1D4ED8] shrink-0"
+                  className="w-11 h-11 rounded-[12px] bg-white flex items-center justify-center text-[#2D283C] shrink-0"
                   style={{
-                    boxShadow: 'none',
-                    border: '1px solid #E2E8F0',
+                    boxShadow: '0 1px 2px rgba(10,10,20,.05), 0 4px 12px rgba(10,10,20,.04)',
+                    border: '1px solid rgba(10,10,20,0.04)',
                   }}
                 >
                   <Calculator className="w-5 h-5 stroke-[1.75]" />
                 </div>
-                <span className="font-display font-normal text-lg sm:text-[20px] text-[#0F172A] tracking-tight">
+                <span className="font-display font-normal text-lg sm:text-[20px] text-[#2D283C] tracking-tight">
                   Missed-call calculator
                 </span>
               </div>
@@ -206,7 +230,7 @@ export const MissedCallCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={handleScrollToHeroDemo}
-                className="group h-[44px] rounded-lg px-4 sm:px-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-sans font-medium text-[13px] sm:text-[14px] flex items-center gap-2 cursor-pointer transition-colors active:scale-[0.98]"
+                className="group h-[44px] rounded-[10px] px-4 sm:px-[22px] bg-[#6EEDC2] text-[#062B20] font-sans font-medium text-[13px] sm:text-[15px] flex items-center gap-2 cursor-pointer transition-all duration-200 hover:-translate-y-[1px] shadow-[0_8px_30px_rgba(110,237,194,0.35)] active:scale-[0.98]"
               >
                 <span>Get Free Demo</span>
                 <span className="relative inline-flex items-center justify-center w-4 h-4 overflow-hidden ml-1 shrink-0">
@@ -221,10 +245,17 @@ export const MissedCallCalculator: React.FC = () => {
               {/* CELL 1: Step 1 */}
               <div className="group/cell min-h-[380px] pt-[32px] px-6 sm:px-10 flex flex-col items-center text-center relative overflow-hidden border-b min-[900px]:border-r border-[rgba(10,10,20,0.07)] transition-colors duration-400 hover:bg-[#FBFBFC]">
                 {/* Tag pill */}
-                <h3 className="font-display font-normal text-[26px] text-[#0F172A] tracking-tight mt-3">
+                <span
+                  className="h-[30px] px-3 rounded-[10px] bg-white flex items-center justify-center text-[11px] font-sans font-semibold uppercase tracking-wider text-[#2D283C] shrink-0"
+                  style={{ boxShadow: '0 1px 2px rgba(10,10,20,.05)' }}
+                >
+                  Step 1
+                </span>
+
+                <h3 className="font-display font-normal text-[26px] text-[#2D283C] tracking-tight mt-3">
                   Calls you miss
                 </h3>
-                <p className="text-[15px] leading-[22px] text-[#0F172A]/70 max-w-[420px] mt-1.5 font-sans">
+                <p className="text-[15px] leading-[22px] text-[#2D283C]/70 max-w-[420px] mt-1.5 font-sans">
                   Calls that go unanswered in a typical week: on the job, after hours, on another line.
                 </p>
 
@@ -237,7 +268,7 @@ export const MissedCallCalculator: React.FC = () => {
                   >
                     {/* Floating value bubble */}
                     <div
-                      className={`absolute -top-4 pointer-events-none transition-opacity duration-150 transform -translate-x-1/2 bg-[#0F172A] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-sm shadow-xs ${
+                      className={`absolute -top-4 pointer-events-none transition-opacity duration-150 transform -translate-x-1/2 bg-[#2D283C] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-sm shadow-xs ${
                         isDragging1 ? 'opacity-100' : 'opacity-0'
                       }`}
                       style={{ left: `${pct1}%` }}
@@ -260,7 +291,7 @@ export const MissedCallCalculator: React.FC = () => {
                       aria-valuetext={`${callsPerWeek} calls per week`}
                       className="custom-range-slider w-full h-1 bg-slate-200 rounded-full appearance-none cursor-pointer"
                       style={{
-                        background: `linear-gradient(to right, #2563EB 0%, #2563EB ${pct1}%, #E2E8F0 ${pct1}%, #E2E8F0 100%)`,
+                        background: `linear-gradient(to right, #6EEDC2 0%, #6EEDC2 ${pct1}%, #E2E8F0 ${pct1}%, #E2E8F0 100%)`,
                       }}
                     />
                   </div>
@@ -275,7 +306,7 @@ export const MissedCallCalculator: React.FC = () => {
                         const val = Math.max(1, Math.min(50, Number(e.target.value) || 1));
                         setCallsPerWeek(val);
                       }}
-                      className="w-10 text-center font-display font-medium text-sm text-[#0F172A] focus:outline-none"
+                      className="w-10 text-center font-display font-medium text-sm text-[#2D283C] focus:outline-none"
                     />
                     <span className="text-[11px] text-slate-400 font-sans">calls/wk</span>
                   </div>
@@ -293,7 +324,7 @@ export const MissedCallCalculator: React.FC = () => {
                   >
                     <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 mb-2.5 px-1">
                       <span>Missed calls log</span>
-                      <span className="text-[#1D4ED8] font-semibold">{callsPerWeek} this week</span>
+                      <span className="text-rose-600 font-semibold">{callsPerWeek} this week</span>
                     </div>
 
                     <div className="grid grid-cols-7 gap-1.5 text-center">
@@ -306,7 +337,7 @@ export const MissedCallCalculator: React.FC = () => {
                               {[...Array(dotsCount)].map((_, dotIdx) => (
                                 <span
                                   key={dotIdx}
-                                  className="w-1.5 h-1.5 rounded-full bg-[#EFF6FF]0 animate-pulse"
+                                  className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"
                                   style={{ animationDelay: `${(dIdx * 2 + dotIdx) * 100}ms` }}
                                 />
                               ))}
@@ -322,10 +353,17 @@ export const MissedCallCalculator: React.FC = () => {
               {/* CELL 2: Step 2 */}
               <div className="group/cell min-h-[380px] pt-[32px] px-6 sm:px-10 flex flex-col items-center text-center relative overflow-hidden border-b border-[rgba(10,10,20,0.07)] transition-colors duration-400 hover:bg-[#FBFBFC]">
                 {/* Tag pill */}
-                <h3 className="font-display font-normal text-[26px] text-[#0F172A] tracking-tight mt-3">
+                <span
+                  className="h-[30px] px-3 rounded-[10px] bg-white flex items-center justify-center text-[11px] font-sans font-semibold uppercase tracking-wider text-[#2D283C] shrink-0"
+                  style={{ boxShadow: '0 1px 2px rgba(10,10,20,.05)' }}
+                >
+                  Step 2
+                </span>
+
+                <h3 className="font-display font-normal text-[26px] text-[#2D283C] tracking-tight mt-3">
                   What a job is worth
                 </h3>
-                <p className="text-[15px] leading-[22px] text-[#0F172A]/70 max-w-[420px] mt-1.5 font-sans">
+                <p className="text-[15px] leading-[22px] text-[#2D283C]/70 max-w-[420px] mt-1.5 font-sans">
                   The average value of a job or estimate you&apos;d book from a call.
                 </p>
 
@@ -338,12 +376,12 @@ export const MissedCallCalculator: React.FC = () => {
                   >
                     {/* Floating value bubble */}
                     <div
-                      className={`absolute -top-4 pointer-events-none transition-opacity duration-150 transform -translate-x-1/2 bg-[#0F172A] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-sm shadow-xs ${
+                      className={`absolute -top-4 pointer-events-none transition-opacity duration-150 transform -translate-x-1/2 bg-[#2D283C] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-sm shadow-xs ${
                         isDragging2 ? 'opacity-100' : 'opacity-0'
                       }`}
                       style={{ left: `${pct2}%` }}
                     >
-                      £${jobValue}
+                      ${jobValue}
                     </div>
 
                     <input
@@ -358,16 +396,16 @@ export const MissedCallCalculator: React.FC = () => {
                       onTouchEnd={() => setIsDragging2(false)}
                       onChange={(e) => setJobValue(Number(e.target.value))}
                       aria-label="Average job value"
-                      aria-valuetext={`$£${jobValue} average job value`}
+                      aria-valuetext={`$${jobValue} average job value`}
                       className="custom-range-slider w-full h-1 bg-slate-200 rounded-full appearance-none cursor-pointer"
                       style={{
-                        background: `linear-gradient(to right, #2563EB 0%, #2563EB ${pct2}%, #E2E8F0 ${pct2}%, #E2E8F0 100%)`,
+                        background: `linear-gradient(to right, #6EEDC2 0%, #6EEDC2 ${pct2}%, #E2E8F0 ${pct2}%, #E2E8F0 100%)`,
                       }}
                     />
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0 bg-white border border-slate-200/80 rounded-lg px-2.5 py-1 shadow-2xs">
-                    <span className="text-xs text-slate-400 font-sans">£</span>
+                    <span className="text-xs text-slate-400 font-sans">$</span>
                     <input
                       type="number"
                       min={100}
@@ -378,7 +416,7 @@ export const MissedCallCalculator: React.FC = () => {
                         const val = Math.max(100, Math.min(10000, Number(e.target.value) || 100));
                         setJobValue(val);
                       }}
-                      className="w-14 text-center font-display font-medium text-sm text-[#0F172A] focus:outline-none"
+                      className="w-14 text-center font-display font-medium text-sm text-[#2D283C] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -402,7 +440,7 @@ export const MissedCallCalculator: React.FC = () => {
                           Standard dispatched trade quote
                         </div>
                       </div>
-                      <div className="w-5 h-5 rounded-full bg-[#2563EB]/30 flex items-center justify-center text-[#1D4ED8]">
+                      <div className="w-5 h-5 rounded-full bg-[#6EEDC2]/30 flex items-center justify-center text-emerald-800">
                         <Check className="w-3 h-3 stroke-[2.5]" />
                       </div>
                     </div>
@@ -420,10 +458,17 @@ export const MissedCallCalculator: React.FC = () => {
               {/* CELL 3: Step 3 */}
               <div className="group/cell min-h-[380px] pt-[32px] px-6 sm:px-10 flex flex-col items-center text-center relative overflow-hidden border-b min-[900px]:border-b-0 min-[900px]:border-r border-[rgba(10,10,20,0.07)] transition-colors duration-400 hover:bg-[#FBFBFC]">
                 {/* Tag pill */}
-                <h3 className="font-display font-normal text-[26px] text-[#0F172A] tracking-tight mt-3">
+                <span
+                  className="h-[30px] px-3 rounded-[10px] bg-white flex items-center justify-center text-[11px] font-sans font-semibold uppercase tracking-wider text-[#2D283C] shrink-0"
+                  style={{ boxShadow: '0 1px 2px rgba(10,10,20,.05)' }}
+                >
+                  Step 3
+                </span>
+
+                <h3 className="font-display font-normal text-[26px] text-[#2D283C] tracking-tight mt-3">
                   How many become jobs
                 </h3>
-                <p className="text-[15px] leading-[22px] text-[#0F172A]/70 max-w-[420px] mt-1.5 font-sans">
+                <p className="text-[15px] leading-[22px] text-[#2D283C]/70 max-w-[420px] mt-1.5 font-sans">
                   Of the calls you do answer, the share that turn into booked work.
                 </p>
 
@@ -436,7 +481,7 @@ export const MissedCallCalculator: React.FC = () => {
                   >
                     {/* Floating value bubble */}
                     <div
-                      className={`absolute -top-4 pointer-events-none transition-opacity duration-150 transform -translate-x-1/2 bg-[#0F172A] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-sm shadow-xs ${
+                      className={`absolute -top-4 pointer-events-none transition-opacity duration-150 transform -translate-x-1/2 bg-[#2D283C] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-sm shadow-xs ${
                         isDragging3 ? 'opacity-100' : 'opacity-0'
                       }`}
                       style={{ left: `${pct3}%` }}
@@ -459,7 +504,7 @@ export const MissedCallCalculator: React.FC = () => {
                       aria-valuetext={`${closeRate} percent convert to jobs`}
                       className="custom-range-slider w-full h-1 bg-slate-200 rounded-full appearance-none cursor-pointer"
                       style={{
-                        background: `linear-gradient(to right, #2563EB 0%, #2563EB ${pct3}%, #E2E8F0 ${pct3}%, #E2E8F0 100%)`,
+                        background: `linear-gradient(to right, #6EEDC2 0%, #6EEDC2 ${pct3}%, #E2E8F0 ${pct3}%, #E2E8F0 100%)`,
                       }}
                     />
                   </div>
@@ -474,7 +519,7 @@ export const MissedCallCalculator: React.FC = () => {
                         const val = Math.max(5, Math.min(80, Number(e.target.value) || 5));
                         setCloseRate(val);
                       }}
-                      className="w-9 text-center font-display font-medium text-sm text-[#0F172A] focus:outline-none"
+                      className="w-9 text-center font-display font-medium text-sm text-[#2D283C] focus:outline-none"
                     />
                     <span className="text-xs text-slate-400 font-sans">%</span>
                   </div>
@@ -502,11 +547,11 @@ export const MissedCallCalculator: React.FC = () => {
                       <div>
                         <div className="flex justify-between text-[11px] text-slate-500 font-sans mb-1">
                           <span>Converted to booked jobs</span>
-                          <span className="font-semibold text-[#1D4ED8]">{closeRate}%</span>
+                          <span className="font-semibold text-emerald-600">{closeRate}%</span>
                         </div>
                         <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] rounded-full transition-all duration-300"
+                            className="h-full bg-gradient-to-r from-[#6EEDC2] to-emerald-500 rounded-full transition-all duration-300"
                             style={{ width: `${closeRate}%` }}
                           />
                         </div>
@@ -519,34 +564,41 @@ export const MissedCallCalculator: React.FC = () => {
               {/* CELL 4: Estimate */}
               <div className="group/cell min-h-[380px] pt-[32px] px-6 sm:px-10 flex flex-col items-center text-center relative overflow-hidden transition-colors duration-400 hover:bg-[#FBFBFC]">
                 {/* Tag pill */}
-                <h3 className="font-display font-normal text-[26px] text-[#0F172A] tracking-tight mt-3">
+                <span
+                  className="h-[30px] px-3 rounded-[10px] bg-white flex items-center justify-center text-[11px] font-sans font-semibold uppercase tracking-wider text-[#2D283C] shrink-0"
+                  style={{ boxShadow: '0 1px 2px rgba(10,10,20,.05)' }}
+                >
+                  Estimate
+                </span>
+
+                <h3 className="font-display font-normal text-[26px] text-[#2D283C] tracking-tight mt-3">
                   Revenue at risk
                 </h3>
 
                 {/* Big Animated Number: 64px (48px under 640px), tabular figures, full ink */}
                 <div className="mt-2.5 flex items-baseline justify-center gap-2">
-                  <span className="font-display font-medium text-[48px] sm:text-5xl md:text-[64px] leading-none text-[#0F172A] tracking-tight tabular-nums">
+                  <span className="font-display font-medium text-[48px] sm:text-5xl md:text-[64px] leading-none text-[#2D283C] tracking-tight tabular-nums">
                     {formatMoney(displayMonthly)}
                   </span>
-                  <span className="text-sm sm:text-base text-[#0F172A]/60 font-sans font-normal">
+                  <span className="text-sm sm:text-base text-[#2D283C]/60 font-sans font-normal">
                     per month
                   </span>
                 </div>
 
                 {/* 15px line summary */}
-                <p className="text-[15px] leading-[22px] text-[#0F172A]/80 max-w-[420px] mt-2 font-sans">
-                  About <strong className="text-[#0F172A] font-semibold">{jobs} jobs</strong> a month, or{' '}
-                  <strong className="text-[#0F172A] font-semibold">{formatMoney(targetYearly)}</strong> a year, going to the next business on the list.
+                <p className="text-[15px] leading-[22px] text-[#2D283C]/80 max-w-[420px] mt-2 font-sans">
+                  About <strong className="text-[#2D283C] font-semibold">{jobs} jobs</strong> a month, or{' '}
+                  <strong className="text-[#2D283C] font-semibold">{formatMoney(targetYearly)}</strong> a year, going to the next business on the list.
                 </p>
 
                 {/* Link: "See how Appsian answers every call ↗" */}
                 <a
                   href="#features"
                   onClick={handleScrollToFeatures}
-                  className="mt-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#1D4ED8] hover:text-[#1D4ED8] transition-colors group/link"
+                  className="mt-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#4A3FB5] hover:text-[#322a87] transition-colors group/link"
                 >
                   <span>See how Appsian answers every call</span>
-                  <div className="w-4 h-4 rounded-[4px] bg-white shadow-2xs flex items-center justify-center text-[#1D4ED8] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">
+                  <div className="w-4 h-4 rounded-[4px] bg-white shadow-2xs flex items-center justify-center text-[#4A3FB5] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">
                     <ArrowUpRight className="w-3 h-3 stroke-[2]" />
                   </div>
                 </a>
@@ -579,7 +631,7 @@ export const MissedCallCalculator: React.FC = () => {
                     }}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-full bg-[#EFF6FF] flex items-center justify-center text-[#1D4ED8] shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 shrink-0">
                         <Phone className="w-3.5 h-3.5 fill-rose-600 stroke-none" />
                       </div>
                       <div className="min-w-0">
@@ -601,28 +653,10 @@ export const MissedCallCalculator: React.FC = () => {
           </div>
         </motion.div>
 
-        <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="min-w-0">
-            <div className="text-[10px] font-semibold tracking-[0.12em] text-[#64748B] mb-1.5">FORMULA</div>
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
-              <span className="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[#0F172A] font-medium tabular-nums">Missed calls</span>
-              <span className="text-[#94A3B8] px-0.5" aria-hidden="true">×</span>
-              <span className="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[#0F172A] font-medium tabular-nums">Genuine rate</span>
-              <span className="text-[#94A3B8] px-0.5" aria-hidden="true">×</span>
-              <span className="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[#0F172A] font-medium tabular-nums">Unrecovered %</span>
-              <span className="text-[#94A3B8] px-0.5" aria-hidden="true">×</span>
-              <span className="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[#0F172A] font-medium tabular-nums">Close rate</span>
-              <span className="text-[#94A3B8] px-0.5" aria-hidden="true">×</span>
-              <span className="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[#0F172A] font-medium tabular-nums">Avg. job (£)</span>
-            </div>
-          </div>
-          <div className="flex flex-col gap-2 md:items-end md:text-right shrink-0">
-            <p className="text-xs text-[#64748B] max-w-xs">Illustrative gross value only, not a forecast.</p>
-            <a href="#calculator" className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap">
-              Open full calculator <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
+        {/* Note under container: 12px muted */}
+        <p className="mt-4 text-center text-[12px] text-slate-400 font-sans">
+          Illustrative estimate based on the numbers you enter. Actual results vary by business.
+        </p>
       </div>
     </section>
   );
